@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA | Premium Beauty Studio & Wellness</title>
+    <meta name="description" content="Experience professional hair styling, organic skincare, expert nail design, and restorative body massages at AURA. Book your luxury appointment online today.">
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Style Sheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="header" id="header">
+        <div class="container">
+            <a href="#" class="logo">AURA<span>.</span></a>
+            <nav class="nav" id="nav-menu">
+                <a href="#services" class="nav-link">Services</a>
+                <a href="#philosophy" class="nav-link">Philosophy</a>
+                <a href="#team" class="nav-link">Stylists</a>
+                <a href="#testimonials" class="nav-link">Reviews</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </nav>
+            <div class="nav-actions">
+                <button class="btn btn-secondary" onclick="openBookingsDrawer()">My Bookings</button>
+                <button class="btn btn-primary" onclick="openBookingModal()">Book Online</button>
+            </div>
+            <button class="hamburger" id="hamburger-menu" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Floating Action Buttons -->
+    <div class="floating-actions">
+        <button class="btn-floating" onclick="openBookingsDrawer()" aria-label="View Saved Bookings" id="floating-bookings-btn">
+            <i class="fa-regular fa-calendar-check"></i>
+            <span class="badge" id="bookings-badge" style="display: none;">0</span>
+        </button>
+        <button class="btn-floating" onclick="openBookingModal()" aria-label="Book appointment now">
+            <i class="fa-solid fa-plus"></i>
+        </button>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <div class="hero-badge">
+                        <i class="fa-solid fa-sparkles"></i> Welcoming you to absolute luxury
+                    </div>
+                    <h1 class="hero-title">
+                        Beauty studio <span>AURA.</span>
+                    </h1>
+                    <p class="hero-description">
+                        Comfort, individual approach to customers, and a high level of aesthetic service. We don't just treat you, we elevate your personal style.
+                    </p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary" onclick="openBookingModal()">Book Appointment</button>
+                        <a href="#services" class="btn btn-secondary">Explore Services</a>
+                    </div>
+                </div>
+                <div class="hero-media">
+                    <div class="hero-arch-wrapper">
+                        <img src="assets/images/hero_beauty.png" alt="AURA Beauty Studio Face Care & Style">
+                    </div>
+                    <div class="hero-rotating-badge" onclick="openBookingModal()">
+                        <!-- Circle Text -->
+                        <svg viewBox="0 0 100 100">
+                            <path id="circlePath" d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" fill="none" />
+                            <text font-size="8.3" letter-spacing="3.8" fill="#FAF6F0">
+                                <textPath href="#circlePath">
+                                    • LUXURY • STYLE • RELAXATION • EXPERIENCE
+                                </textPath>
+                            </text>
+                        </svg>
+                        <i class="fa-solid fa-scissors"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section section-bg" id="services">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Our Menu</span>
+                <h2 class="section-title">AURA Premium Services</h2>
+                <p>Select your desired treatment categories. Click "Add" on any services to build your customized pampering experience and book instantly.</p>
+            </div>
+
+            <!-- Categories Tabs -->
+            <div class="services-tabs">
+                <button class="tab-btn active" data-category="hair">Hair Dressing</button>
+                <button class="tab-btn" data-category="nails">Manicure & Pedicure</button>
+                <button class="tab-btn" data-category="face">Facial Treatments</button>
+                <button class="tab-btn" data-category="body">Body Wellness</button>
+            </div>
+
+            <!-- Services Dynamic Layout -->
+            <div class="services-grid">
+                
+                <!-- Category: Hair -->
+                <div class="services-category-block active" id="cat-hair">
+                    <div class="category-banner">
+                        <img src="assets/images/service_hair.png" alt="Hairdressing Services">
+                        <div class="category-banner-overlay">
+                            <h3>Hair Artistry</h3>
+                            <p>From custom cuts and organic color blends to modern styling rituals.</p>
+                        </div>
+                    </div>
+                    <div class="services-list" id="hair-services-list">
+                        <!-- Items rendered via app.js -->
+                    </div>
+                </div>
+
+                <!-- Category: Nails -->
+                <div class="services-category-block" id="cat-nails">
+                    <div class="category-banner">
+                        <img src="assets/images/service_nails.png" alt="Manicure and Pedicure Services">
+                        <div class="category-banner-overlay">
+                            <h3>Nails & Spa</h3>
+                            <p>Polished detailing, extensions, and warm paraffin therapy infusions.</p>
+                        </div>
+                    </div>
+                    <div class="services-list" id="nails-services-list">
+                        <!-- Items rendered via app.js -->
+                    </div>
+                </div>
+
+                <!-- Category: Face -->
+                <div class="services-category-block" id="cat-face">
+                    <div class="category-banner">
+                        <img src="assets/images/service_facial.png" alt="Facial Skincare Treatments">
+                        <div class="category-banner-overlay">
+                            <h3>Skin Radiance</h3>
+                            <p>Advanced facials, detox therapies, and anti-aging cell rejuvenation.</p>
+                        </div>
+                    </div>
+                    <div class="services-list" id="face-services-list">
+                        <!-- Items rendered via app.js -->
+                    </div>
+                </div>
+
+                <!-- Category: Body -->
+                <div class="services-category-block" id="cat-body">
+                    <div class="category-banner">
+                        <img src="assets/images/service_body.png" alt="Body Wellness & Massages">
+                        <div class="category-banner-overlay">
+                            <h3>Body & Mind</h3>
+                            <p>Therapeutic hot stone massages, aromatherapies, and holistic body scrubs.</p>
+                        </div>
+                    </div>
+                    <div class="services-list" id="body-services-list">
+                        <!-- Items rendered via app.js -->
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience & Philosophy Section -->
+    <section class="section" id="philosophy">
+        <div class="container">
+            <div class="philosophy-grid">
+                <div class="philosophy-media">
+                    <div class="philosophy-img-1">
+                        <img src="assets/images/service_facial.png" alt="Luxury Skincare detail">
+                    </div>
+                    <div class="philosophy-img-2">
+                        <img src="assets/images/hero_beauty.png" alt="Model presenting styled hair">
+                    </div>
+                </div>
+                <div class="philosophy-content">
+                    <span class="section-subtitle">Our Philosophy</span>
+                    <h2 class="section-title">The Art of Self-Care & Luxury Comfort</h2>
+                    <p>A visit to the AURA studio is an intentional pause in your busy calendar. We combine premium organic products, modern equipment, and highly skilled craftsmen to build a space where you don't have to choose between beauty and wellness.</p>
+                    
+                    <div class="philosophy-list">
+                        <div class="philosophy-item">
+                            <div class="philosophy-icon"><i class="fa-solid fa-leaf"></i></div>
+                            <div>
+                                <h3 class="philosophy-item-title">Premium Eco Products</h3>
+                                <p>We exclusively partner with high-end, cruelty-free, organic beauty brands that nourish your hair and skin safely.</p>
+                            </div>
+                        </div>
+                        <div class="philosophy-item">
+                            <div class="philosophy-icon"><i class="fa-solid fa-award"></i></div>
+                            <div>
+                                <h3 class="philosophy-item-title">Licensed Master Stylists</h3>
+                                <p>All stylists undergo continuous training at global fashion houses to remain at the leading edge of modern trends.</p>
+                            </div>
+                        </div>
+                        <div class="philosophy-item">
+                            <div class="philosophy-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                            <div>
+                                <h3 class="philosophy-item-title">Impeccable Safety & Comfort</h3>
+                                <p>Medical-grade sterilization, comfortable designer seating, and custom complimentary tea/coffee mocktail selections.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stylists Section -->
+    <section class="section section-bg" id="team">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Our Masters</span>
+                <h2 class="section-title">AURA Artist Team</h2>
+                <p>Meet our certified specialists dedicated to matching your inner energy with outer elegance.</p>
+            </div>
+            <div class="team-grid" id="team-grid-container">
+                <!-- Will render dynamically with app.js -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials / Carousel -->
+    <section class="section testimonials" id="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Feedback</span>
+                <h2 class="section-title">Client Experiences</h2>
+            </div>
+            
+            <div class="testimonials-carousel">
+                <div class="testimonial-track" id="testimonial-track-container">
+                    <!-- Dynamic rendering via app.js -->
+                </div>
+                
+                <!-- Navigation buttons -->
+                <button class="carousel-nav-btn carousel-prev" id="prev-testimonial" aria-label="Previous Review">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                <button class="carousel-nav-btn carousel-next" id="next-testimonial" aria-label="Next Review">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+                
+                <div class="carousel-dots" id="carousel-dots-container">
+                    <!-- Dots generated in app.js -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer / Contacts -->
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                
+                <div class="footer-about">
+                    <a href="#" class="footer-logo">AURA<span>.</span></a>
+                    <p>Creating luxury beauty experiences tailored to your individuality since 2018.</p>
+                    <div class="footer-socials">
+                        <a href="#" aria-label="AURA Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" aria-label="AURA Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" aria-label="AURA Pinterest"><i class="fa-brands fa-pinterest-p"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-block">
+                    <h3 class="footer-heading">Studio Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#services">Our Services</a></li>
+                        <li><a href="#philosophy">Our Story</a></li>
+                        <li><a href="#team">Our Artists</a></li>
+                        <li><a href="#testimonials">Reviews</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-block">
+                    <h3 class="footer-heading">Ziepniekkalns</h3>
+                    <div class="footer-contact">
+                        <div class="footer-contact-item">
+                            <i class="fa-solid fa-location-dot"></i>
+                            <div>
+                                <span class="footer-contact-title">Address</span>
+                                <p>Islices Street 13, 2nd floor<br>Riga, LV-1058</p>
+                            </div>
+                        </div>
+                        <div class="footer-contact-item">
+                            <i class="fa-solid fa-phone"></i>
+                            <div>
+                                <span class="footer-contact-title">Phone</span>
+                                <p>+371 22831315</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="footer-block">
+                    <h3 class="footer-heading">Bolderāja</h3>
+                    <div class="footer-contact">
+                        <div class="footer-contact-item">
+                            <i class="fa-solid fa-location-dot"></i>
+                            <div>
+                                <span class="footer-contact-title">Address</span>
+                                <p>Gobas Street 19, 2nd floor<br>Riga, LV-1016</p>
+                            </div>
+                        </div>
+                        <div class="footer-contact-item">
+                            <i class="fa-solid fa-phone"></i>
+                            <div>
+                                <span class="footer-contact-title">Phone</span>
+                                <p>+371 29549577</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 AURA Beauty Studio. All rights reserved. Designed with luxury.</p>
+                <div class="footer-bottom-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms & Conditions</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Appointment Booking Modal -->
+    <div class="modal" id="booking-modal">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h2 class="modal-title">Book an Appointment</h2>
+                <button class="modal-close" onclick="closeBookingModal()" aria-label="Close modal">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            
+            <div class="modal-body">
+                <!-- Left Side: Wizard Flow -->
+                <div class="booking-flow">
+                    <!-- Progress Indicators -->
+                    <div class="wizard-steps">
+                        <div class="wizard-step-progress" id="step-progress-bar"></div>
+                        <div class="wizard-step active" data-step="1">
+                            <div class="step-node">1</div>
+                            <span class="step-label">Services</span>
+                        </div>
+                        <div class="wizard-step" data-step="2">
+                            <div class="step-node">2</div>
+                            <span class="step-label">Stylist</span>
+                        </div>
+                        <div class="wizard-step" data-step="3">
+                            <div class="step-node">3</div>
+                            <span class="step-label">Date & Time</span>
+                        </div>
+                        <div class="wizard-step" data-step="4">
+                            <div class="step-node">4</div>
+                            <span class="step-label">Confirm</span>
+                        </div>
+                    </div>
+
+                    <!-- Step 1 Content: Services Selection -->
+                    <div class="step-panel active" id="step-panel-1">
+                        <h3 class="step-title">Select Services</h3>
+                        <p class="service-desc" style="margin-bottom:15px;">Choose one or more treatments you would like to book today.</p>
+                        <div class="services-booking-list" id="wizard-services-list">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Step 2 Content: Stylist Selection -->
+                    <div class="step-panel" id="step-panel-2">
+                        <h3 class="step-title">Choose Stylist</h3>
+                        <p class="service-desc" style="margin-bottom:15px;">Select your preferred expert artist or choose 'Any Artist' for maximum flexibility.</p>
+                        <div class="staff-select-grid" id="wizard-staff-list">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Step 3 Content: Date & Time Selector -->
+                    <div class="step-panel" id="step-panel-3">
+                        <h3 class="step-title">Select Date & Time</h3>
+                        <p class="service-desc" style="margin-bottom:15px;">Select an available date and pick your preferred hourly slot.</p>
+                        <div class="datetime-select-wrapper">
+                            <div class="calendar-container">
+                                <div class="calendar-header">
+                                    <button class="calendar-nav-btn" id="prev-month" aria-label="Previous Month"><i class="fa-solid fa-chevron-left"></i></button>
+                                    <span class="calendar-month" id="calendar-current-month">June 2026</span>
+                                    <button class="calendar-nav-btn" id="next-month" aria-label="Next Month"><i class="fa-solid fa-chevron-right"></i></button>
+                                </div>
+                                <div class="calendar-grid" id="calendar-days-grid">
+                                    <!-- Populated by JS -->
+                                </div>
+                            </div>
+                            <div class="time-slots-container">
+                                <span class="time-slots-title">Available Slots</span>
+                                <div class="time-slots-grid" id="time-slots-grid-container">
+                                    <p class="summary-empty" style="grid-column: span 2;">Please select a date first</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 4 Content: Customer Details Form -->
+                    <div class="step-panel" id="step-panel-4">
+                        <h3 class="step-title">Confirm Details</h3>
+                        <p class="service-desc" style="margin-bottom:15px;">Provide your contact information below to finalize your booking invitation.</p>
+                        <form class="details-form" id="booking-details-form" onsubmit="event.preventDefault();">
+                            <div class="form-group">
+                                <label for="client-name" class="form-label">Full Name *</label>
+                                <input type="text" id="client-name" class="form-input" placeholder="e.g. Alexandra Sterling" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="client-phone" class="form-label">Phone Number *</label>
+                                <input type="tel" id="client-phone" class="form-input" placeholder="e.g. +371 20000000" required>
+                            </div>
+                            <div class="form-group form-group-full">
+                                <label for="client-email" class="form-label">Email Address *</label>
+                                <input type="email" id="client-email" class="form-input" placeholder="e.g. alexandra@example.com" required>
+                            </div>
+                            <div class="form-group form-group-full">
+                                <label for="client-notes" class="form-label">Special Requests (Optional)</label>
+                                <textarea id="client-notes" class="form-input" rows="3" placeholder="Let us know if you have specific preferences, allergies, or requirements..."></textarea>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Step 5 Content: Booking Success Page (No navigation buttons) -->
+                    <div class="step-panel" id="step-panel-5">
+                        <div class="receipt-wrapper">
+                            <div class="success-icon"><i class="fa-solid fa-check"></i></div>
+                            <h3 class="step-title" style="text-align: center;">Appointment Confirmed!</h3>
+                            <p style="text-align: center;">Your reservation is locked in. We have sent a confirmation email summary to you.</p>
+                            
+                            <div class="receipt-card" id="booking-receipt-card">
+                                <!-- Populated dynamically after successful booking -->
+                            </div>
+                            
+                            <button class="btn btn-primary" onclick="closeBookingModal()" style="margin-top: 24px; width: 100%;">Return to Home</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Side: Booking Summary Sidebar -->
+                <div class="booking-summary-sidebar">
+                    <h3 class="summary-heading">Summary</h3>
+                    
+                    <div id="summary-content" style="display: flex; flex-direction: column; gap: 20px; flex-grow: 1;">
+                        <!-- Services Block -->
+                        <div class="summary-block">
+                            <span class="summary-block-title">Treatments</span>
+                            <div class="summary-services-list" id="summary-selected-services">
+                                <p class="summary-empty">No treatments selected yet</p>
+                            </div>
+                        </div>
+
+                        <!-- Stylist Block -->
+                        <div class="summary-block" id="summary-stylist-block" style="display: none;">
+                            <span class="summary-block-title">Stylist</span>
+                            <p class="summary-item-details" id="summary-selected-stylist">Any Artist</p>
+                        </div>
+
+                        <!-- Date/Time Block -->
+                        <div class="summary-block" id="summary-datetime-block" style="display: none;">
+                            <span class="summary-block-title">Schedule</span>
+                            <p class="summary-item-details" id="summary-selected-datetime">Not selected</p>
+                        </div>
+
+                        <!-- Totals Block at Bottom -->
+                        <div class="summary-footer" id="summary-footer-block" style="display: none;">
+                            <div class="summary-totals">
+                                <div class="summary-total-row">
+                                    <span>Duration:</span>
+                                    <span id="summary-total-duration">0 min</span>
+                                </div>
+                                <div class="summary-total-row summary-grand-total">
+                                    <span>Subtotal:</span>
+                                    <span id="summary-total-price">₹0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Wizard Modal Navigation Footer -->
+            <div class="wizard-footer" id="wizard-navigation-footer">
+                <div class="wizard-footer-buttons">
+                    <button class="btn btn-secondary" id="btn-wizard-prev" style="display: none;">Back</button>
+                    <button class="btn btn-primary" id="btn-wizard-next">Continue</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Collapsible Bookings List Drawer -->
+    <div class="drawer" id="bookings-drawer">
+        <div class="drawer-header">
+            <h2 class="drawer-title">My Bookings</h2>
+            <button class="drawer-close" onclick="closeBookingsDrawer()" aria-label="Close drawer">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <div class="drawer-body" id="drawer-bookings-container">
+            <!-- Populated dynamically via app.js -->
+        </div>
+    </div>
+    <div class="drawer-overlay" id="drawer-overlay" onclick="closeBookingsDrawer()"></div>
+
+    <!-- Success Toast Notification -->
+    <div class="toast toast-success" id="toast-notification">
+        <i class="fa-solid fa-circle-check"></i>
+        <span id="toast-message">Booking Cancelled Successfully.</span>
+    </div>
+
+    <!-- Main JavaScript Logic -->
+    <script src="app.js"></script>
+</body>
+</html>
