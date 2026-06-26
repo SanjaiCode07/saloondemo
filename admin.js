@@ -181,10 +181,10 @@ function filterBookingsTable() {
                 </td>
                 <td>
                     <div class="client-info-block">
-                        <span class="client-name">${booking.client.name}</span>
-                        <span class="client-meta"><i class="fa-regular fa-envelope"></i> ${booking.client.email}</span>
-                        <span class="client-meta"><i class="fa-solid fa-phone"></i> ${booking.client.phone}</span>
-                        ${booking.client.notes ? `<span class="client-meta" style="font-style: italic; color:var(--color-accent);"><i class="fa-regular fa-comment"></i> ${booking.client.notes}</span>` : ''}
+                        <span class="client-name">${escapeHTML(booking.client.name)}</span>
+                        <span class="client-meta"><i class="fa-regular fa-envelope"></i> ${escapeHTML(booking.client.email)}</span>
+                        <span class="client-meta"><i class="fa-solid fa-phone"></i> ${escapeHTML(booking.client.phone)}</span>
+                        ${booking.client.notes ? `<span class="client-meta" style="font-style: italic; color:var(--color-accent);"><i class="fa-regular fa-comment"></i> ${escapeHTML(booking.client.notes)}</span>` : ''}
                     </div>
                 </td>
                 <td style="font-weight: 500;">${booking.stylist.name}</td>
@@ -247,4 +247,15 @@ function showToastNotification(message) {
     setTimeout(() => {
         toast.classList.remove('active');
     }, 3000);
+}
+
+// HTML Sanitize / Escape utility to prevent XSS (Script Injection)
+function escapeHTML(str) {
+    if (!str) return '';
+    return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
 }
