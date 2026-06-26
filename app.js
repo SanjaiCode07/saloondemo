@@ -662,6 +662,12 @@ function updateWizardUI() {
 // ----------------------------------------------------
 
 function processBookingSubmit() {
+    const nextBtn = document.getElementById('btn-wizard-next');
+    if (nextBtn) {
+        nextBtn.disabled = true;
+        nextBtn.textContent = "Processing...";
+    }
+
     // Generate Booking reference ID
     const refId = 'AURA-' + Math.floor(100000 + Math.random() * 900000);
     const totalDuration = bookingState.selectedServices.reduce((sum, s) => sum + s.duration, 0);
@@ -695,6 +701,12 @@ function processBookingSubmit() {
 
             // Show toast message
             showToastNotification("Booking Saved Successfully!");
+
+            // Reset submit button state
+            if (nextBtn) {
+                nextBtn.disabled = false;
+                nextBtn.textContent = "Confirm Booking";
+            }
 
             // Set wizard current step to success (step 5)
             bookingState.currentStep = 5;
