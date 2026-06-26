@@ -5,12 +5,13 @@
 // ====================================================
 // TO GO LIVE: Paste your Google Firebase Web App configuration object below:
 const firebaseConfig = {
-    apiKey: "",
-    authDomain: "",
-    projectId: "", // Fill this (e.g. "saloondemo-12345") to connect to Firebase
-    storageBucket: "",
-    messagingSenderId: "",
-    appId: ""
+    apiKey: "AIzaSyBU4qSvnYJuTVe9CuFUcx10TjqdNXGAf70",
+    authDomain: "saloondemo-889a8.firebaseapp.com",
+    projectId: "saloondemo-889a8",
+    storageBucket: "saloondemo-889a8.firebasestorage.app",
+    messagingSenderId: "473363316601",
+    appId: "1:473363316601:web:828a00cb930777d9e439a8",
+    measurementId: "G-KHTY3RNCQ3"
 };
 
 // ====================================================
