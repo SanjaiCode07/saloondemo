@@ -38,18 +38,40 @@ function unlockDashboard() {
 }
 
 // Authenticate passcode input
-function handleAdminLogin(event) {
+async function handleAdminLogin(event) {
     event.preventDefault();
     const passcode = document.getElementById('passcode-input').value.trim();
     const errorEl = document.getElementById('login-error-msg');
 
-    if (passcode === 'aura123') {
-        sessionStorage.setItem('aura_admin_logged', 'true');
-        errorEl.style.display = 'none';
-        document.getElementById('passcode-input').value = '';
-        unlockDashboard();
-    } else {
-        errorEl.style.display = 'block';
+    // SHA-256 Hash of "aura123"
+    const targetHash = "5f253db1700aa24fc601450fe55edae679facaab0ae5a544868c5b2acfcaefae";
+
+    try {
+        // Hash the entered passcode
+        const msgBuffer = new TextEncoder().encode(passcode);
+        const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+        const hashArray = Array.from(new Uint8Array(hashBuffer));
+        const enteredHash = hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+
+        if (enteredHash === targetHash) {
+            sessionStorage.setItem('aura_admin_logged', 'true');
+            errorEl.style.display = 'none';
+            document.getElementById('passcode-input').value = '';
+            unlockDashboard();
+        } else {
+            errorEl.style.display = 'block';
+        }
+    } catch (e) {
+        console.error("Hashing failed, falling back to plaintext check", e);
+        // Fallback in case of legacy browser environment
+        if (passcode === 'aura123') {
+            sessionStorage.setItem('aura_admin_logged', 'true');
+            errorEl.style.display = 'none';
+            document.getElementById('passcode-input').value = '';
+            unlockDashboard();
+        } else {
+            errorEl.style.display = 'block';
+        }
     }
 }
 
