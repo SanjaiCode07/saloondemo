@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA Admin | Appointment Management Dashboard</title>
+    <meta name="description" content="Secure administrative panel for managing appointments, scheduling stylists, and viewing salon analytics.">
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Admin Specific Styles -->
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+    <!-- Passcode Gate Overlay (Active by default) -->
+    <div class="login-gate" id="login-gate">
+        <div class="login-card">
+            <h1 class="login-title">AURA<span>.</span> Admin</h1>
+            <p class="login-subtitle">Please enter your security passcode to access the administrative dashboard.</p>
+            <form id="login-form" onsubmit="handleAdminLogin(event)">
+                <div class="login-form-group">
+                    <label for="passcode-input" class="login-label">Passcode</label>
+                    <input type="password" id="passcode-input" class="login-input" placeholder="••••••••" required autofocus>
+                </div>
+                <button type="submit" class="btn-login">Unlock Dashboard</button>
+                <div class="login-error" id="login-error-msg">Incorrect passcode. Please try again.</div>
+            </form>
+            <a href="index.html" class="login-back-link"><i class="fa-solid fa-arrow-left-long"></i> Back to Website</a>
+        </div>
+    </div>
+
+    <!-- Main Dashboard Shell -->
+    <div class="dashboard-shell" id="dashboard-shell" style="display: none;">
+        <!-- Top Navigation -->
+        <header class="admin-header">
+            <div class="admin-logo">AURA<span>.</span>Admin</div>
+            <div class="admin-nav-actions">
+                <a href="index.html" class="btn-link-home"><i class="fa-solid fa-globe"></i> View Website</a>
+                <button class="btn-logout" onclick="handleAdminLogout()"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+            </div>
+        </header>
+
+        <!-- Dashboard Content Grid -->
+        <main class="admin-main">
+            <!-- 1. Metrics Analytics Panel -->
+            <section class="analytics-grid">
+                <!-- Stat: Total Bookings -->
+                <div class="stat-card">
+                    <div class="stat-icon icon-blue"><i class="fa-regular fa-calendar-check"></i></div>
+                    <div class="stat-info">
+                        <span class="stat-label">Total Appointments</span>
+                        <h3 class="stat-value" id="stat-total-bookings">0</h3>
+                    </div>
+                </div>
+
+                <!-- Stat: Total Revenue -->
+                <div class="stat-card">
+                    <div class="stat-icon icon-green"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+                    <div class="stat-info">
+                        <span class="stat-label">Projected Revenue</span>
+                        <h3 class="stat-value" id="stat-total-revenue">₹0</h3>
+                    </div>
+                </div>
+
+                <!-- Stat: Completed Bookings -->
+                <div class="stat-card">
+                    <div class="stat-icon icon-gold"><i class="fa-solid fa-circle-check"></i></div>
+                    <div class="stat-info">
+                        <span class="stat-label">Completed Services</span>
+                        <h3 class="stat-value" id="stat-completed-bookings">0</h3>
+                    </div>
+                </div>
+
+                <!-- Stat: Average Ticket -->
+                <div class="stat-card">
+                    <div class="stat-icon icon-purple"><i class="fa-solid fa-chart-line"></i></div>
+                    <div class="stat-info">
+                        <span class="stat-label">Avg. Invoice Value</span>
+                        <h3 class="stat-value" id="stat-avg-ticket">₹0</h3>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. Interactive Bookings Grid Table -->
+            <section class="table-section">
+                <!-- Toolbar controls -->
+                <div class="table-toolbar">
+                    <div class="toolbar-title-block">
+                        <h2>Appointment Ledger</h2>
+                        <p>View, update, filter, or delete active customer bookings.</p>
+                    </div>
+                    
+                    <!-- Search Input -->
+                    <div class="search-box">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="admin-search-input" placeholder="Search by Client, ID, or Phone..." oninput="filterBookingsTable()">
+                    </div>
+                </div>
+
+                <!-- Filter Controls -->
+                <div class="filters-bar">
+                    <!-- Status Filter Group -->
+                    <div class="filter-group">
+                        <span class="filter-label">Status:</span>
+                        <div class="filter-buttons">
+                            <button class="filter-btn active" data-filter-status="all">All</button>
+                            <button class="filter-btn" data-filter-status="Pending">Pending</button>
+                            <button class="filter-btn" data-filter-status="Confirmed">Confirmed</button>
+                            <button class="filter-btn" data-filter-status="Completed">Completed</button>
+                            <button class="filter-btn" data-filter-status="Cancelled">Cancelled</button>
+                        </div>
+                    </div>
+
+                    <!-- Stylist Filter Group -->
+                    <div class="filter-group">
+                        <span class="filter-label">Artist:</span>
+                        <select id="filter-stylist-select" onchange="filterBookingsTable()">
+                            <option value="all">All Artists</option>
+                            <option value="Elena Rostova">Elena Rostova</option>
+                            <option value="Kristina Vane">Kristina Vane</option>
+                            <option value="Maria Larsson">Maria Larsson</option>
+                            <option value="Any Artist">Any Artist</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Main Data Table Container -->
+                <div class="table-wrapper">
+                    <table class="bookings-table">
+                        <thead>
+                            <tr>
+                                <th>Booking ID</th>
+                                <th>Schedule</th>
+                                <th>Client Details</th>
+                                <th>Assigned Stylist</th>
+                                <th>Treatments</th>
+                                <th>Duration</th>
+                                <th>Price</th>
+                                <th>Status</th>
+                                <th style="text-align: right;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-bookings-tbody">
+                            <!-- Populated dynamically via admin.js -->
+                            <tr>
+                                <td colspan="9" class="table-empty-state">
+                                    <i class="fa-regular fa-folder-open"></i>
+                                    <p>Loading database records...</p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Success Toast Notification -->
+    <div class="toast toast-success" id="toast-notification">
+        <i class="fa-solid fa-circle-check"></i>
+        <span id="toast-message">Booking updated.</span>
+    </div>
+
+    <!-- Shared database loader script first -->
+    <script src="db.js?v=3"></script>
+    <!-- Admin Interface controller script -->
+    <script src="admin.js?v=3"></script>
+</body>
+</html>

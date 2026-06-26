@@ -18,6 +18,7 @@
     --color-border-focus: #8E7558;
     --color-success: #5F745B; /* Sage green success */
     --color-danger: #A25D52; /* Terra cotta red */
+    --color-blue: #557597; /* Elegant blue */
     
     --color-glass-bg: rgba(250, 246, 240, 0.85);
     --color-glass-border: rgba(226, 215, 199, 0.4);
@@ -1845,9 +1846,14 @@ button {
     letter-spacing: 0.05em;
     padding: 3px 8px;
     border-radius: 10px;
-    background-color: rgba(95, 116, 91, 0.15);
-    color: var(--color-success);
+    background-color: rgba(158, 133, 105, 0.15);
+    color: var(--color-accent);
 }
+
+.user-booking-status.status-pending { background-color: rgba(158, 133, 105, 0.15); color: var(--color-accent); }
+.user-booking-status.status-confirmed { background-color: rgba(85, 117, 151, 0.15); color: var(--color-blue); }
+.user-booking-status.status-completed { background-color: rgba(95, 116, 91, 0.15); color: var(--color-success); }
+.user-booking-status.status-cancelled { background-color: rgba(162, 93, 82, 0.15); color: var(--color-danger); }
 
 .user-booking-info-row {
     display: flex;

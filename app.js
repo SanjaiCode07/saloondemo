@@ -101,8 +101,8 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('prev-month').addEventListener('click', () => adjustCalendarMonth(-1));
     document.getElementById('next-month').addEventListener('click', () => adjustCalendarMonth(1));
 
-    // K. Load Saved Bookings from Storage and update badge count
-    updateSavedBookingsBadge();
+    // K. Initialize cloud database subscription
+    initializeDatabaseSync();
 
     // Smooth navigation drawer backdrop closing
     document.querySelectorAll('.nav-link').forEach(link => {
@@ -503,6 +503,11 @@ function renderTimeSlots() {
     const container = document.getElementById('time-slots-grid-container');
     if (!container) return;
 
+    if (!bookingState.selectedDate) {
+        container.innerHTML = `<p class="summary-empty" style="grid-column: span 2;">Please select a date first</p>`;
+        return;
+    }
+
     // Available slots 9:00 AM - 6:00 PM
     const slots = [
         "09:00 AM", "10:00 AM", "11:00 AM", "12:00 PM", 
@@ -671,39 +676,39 @@ function processBookingSubmit() {
         duration: totalDuration,
         price: totalPrice,
         client: bookingState.clientInfo,
+        status: "Pending",
         created: new Date().toISOString()
     };
 
-    // Save to local storage list
-    let existing = JSON.parse(localStorage.getItem('aura_bookings')) || [];
-    existing.push(bookingObject);
-    localStorage.setItem('aura_bookings', JSON.stringify(existing));
+    // Save to Database Service
+    window.AuraDB.saveBooking(bookingObject, (success) => {
+        if (success) {
+            // Render Success Receipt layout
+            renderReceipt(bookingObject);
 
-    // Update floating badges
-    updateSavedBookingsBadge();
+            // Show toast message
+            showToastNotification("Booking Saved Successfully!");
 
-    // Render Success Receipt layout
-    renderReceipt(bookingObject);
+            // Set wizard current step to success (step 5)
+            bookingState.currentStep = 5;
+            updateWizardUI();
 
-    // Show toast message
-    showToastNotification("Booking Saved Successfully!");
+            // Clear state data (keep stylist default)
+            bookingState.selectedServices = [];
+            bookingState.selectedDate = null;
+            bookingState.selectedTime = null;
+            bookingState.clientInfo = { name: '', phone: '', email: '', notes: '' };
 
-    // Set wizard current step to success (step 5)
-    bookingState.currentStep = 5;
-    updateWizardUI();
+            // Clear form inputs
+            document.getElementById('booking-details-form').reset();
 
-    // Clear state data (keep stylist default)
-    bookingState.selectedServices = [];
-    bookingState.selectedDate = null;
-    bookingState.selectedTime = null;
-    bookingState.clientInfo = { name: '', phone: '', email: '', notes: '' };
-
-    // Clear form inputs
-    document.getElementById('booking-details-form').reset();
-
-    // Reset homepage services list selection indicators
-    syncCatalogAddButtons();
-    updateSidebarSummary();
+            // Reset homepage services list selection indicators
+            syncCatalogAddButtons();
+            updateSidebarSummary();
+        } else {
+            alert("There was an issue saving your booking. Please try again.");
+        }
+    });
 }
 
 function renderReceipt(booking) {
@@ -765,11 +770,11 @@ function closeBookingsDrawer() {
     document.getElementById('drawer-overlay').classList.remove('active');
 }
 
-function renderBookingsDrawer() {
+function renderBookingsDrawer(bookingsList) {
     const container = document.getElementById('drawer-bookings-container');
     if (!container) return;
 
-    const bookings = JSON.parse(localStorage.getItem('aura_bookings')) || [];
+    const bookings = bookingsList || window.AuraDB.getLocalBookings();
 
     if (bookings.length === 0) {
         container.innerHTML = `
@@ -787,12 +792,13 @@ function renderBookingsDrawer() {
             weekday: 'short', month: 'short', day: 'numeric'
         });
         const serviceNames = booking.services.map(s => s.name).join(', ');
+        const status = booking.status || 'Pending';
 
         return `
             <div class="user-booking-card">
                 <div class="user-booking-card-header">
                     <span class="user-booking-id">${booking.id}</span>
-                    <span class="user-booking-status">Confirmed</span>
+                    <span class="user-booking-status status-${status.toLowerCase()}">${status}</span>
                 </div>
                 <div class="user-booking-info-row">
                     <i class="fa-regular fa-calendar"></i>
@@ -818,27 +824,41 @@ function renderBookingsDrawer() {
 
 function cancelAppointment(bookingId) {
     if (confirm("Are you sure you want to cancel this booking?")) {
-        let bookings = JSON.parse(localStorage.getItem('aura_bookings')) || [];
-        bookings = bookings.filter(b => b.id !== bookingId);
-        localStorage.setItem('aura_bookings', JSON.stringify(bookings));
-
-        updateSavedBookingsBadge();
-        renderBookingsDrawer();
-        showToastNotification("Booking Cancelled Successfully.");
+        window.AuraDB.deleteBooking(bookingId, (success) => {
+            if (success) {
+                showToastNotification("Booking Cancelled Successfully.");
+            }
+        });
     }
 }
 
-function updateSavedBookingsBadge() {
+function updateSavedBookingsBadge(bookingsList) {
     const badge = document.getElementById('bookings-badge');
     if (!badge) return;
 
-    const bookings = JSON.parse(localStorage.getItem('aura_bookings')) || [];
+    const bookings = bookingsList || window.AuraDB.getLocalBookings();
     if (bookings.length > 0) {
         badge.textContent = bookings.length;
         badge.style.display = 'flex';
     } else {
         badge.style.display = 'none';
     }
+}
+
+// Database real-time sync subscription for customer client
+function initializeDatabaseSync() {
+    window.AuraDB.init(() => {
+        // Subscribe to changes in real-time
+        window.AuraDB.subscribe((bookings) => {
+            updateSavedBookingsBadge(bookings);
+            
+            // Only update drawer if it's currently open
+            const drawer = document.getElementById('bookings-drawer');
+            if (drawer && drawer.classList.contains('active')) {
+                renderBookingsDrawer(bookings);
+            }
+        });
+    });
 }
 
 // ----------------------------------------------------
