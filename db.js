@@ -84,20 +84,55 @@ const AuraDB = {
         this.listeners.push(callback);
         
         if (this.useFirebase) {
-            // Firestore onSnapshot setup
-            const unsubscribe = this.firestore.collection("bookings")
-                .orderBy("created", "desc")
-                .onSnapshot((snapshot) => {
-                    const bookings = [];
-                    snapshot.forEach((doc) => {
-                        bookings.push({ id: doc.id, ...doc.data() });
+            const isAdmin = window.location.pathname.includes('admin.html');
+            
+            if (isAdmin) {
+                // Admin has permission to list the entire collection
+                const unsubscribe = this.firestore.collection("bookings")
+                    .orderBy("created", "desc")
+                    .onSnapshot((snapshot) => {
+                        const bookings = [];
+                        snapshot.forEach((doc) => {
+                            bookings.push({ id: doc.id, ...doc.data() });
+                        });
+                        callback(bookings);
+                    }, (error) => {
+                        console.error("AuraDB: Firestore snapshot stream error. Retrying locally...", error);
+                        callback(this.getLocalBookings());
                     });
-                    callback(bookings);
-                }, (error) => {
-                    console.error("AuraDB: Firestore snapshot stream error. Retrying locally...", error);
-                    callback(this.getLocalBookings());
+                return unsubscribe;
+            } else {
+                // Regular customer only reads their specific booked IDs
+                const myIds = JSON.parse(localStorage.getItem('aura_my_booking_ids')) || [];
+                if (myIds.length === 0) {
+                    callback([]);
+                    return () => {};
+                }
+                
+                const unsubscribes = [];
+                const currentBookings = {};
+                
+                myIds.forEach((id) => {
+                    const unsub = this.firestore.collection("bookings").doc(id)
+                        .onSnapshot((doc) => {
+                            if (doc.exists) {
+                                currentBookings[id] = { id: doc.id, ...doc.data() };
+                            } else {
+                                delete currentBookings[id];
+                            }
+                            // Trigger callback with sorted list
+                            const list = Object.values(currentBookings).sort((a, b) => b.created - a.created);
+                            callback(list);
+                        }, (error) => {
+                            console.error("AuraDB: Error reading booking document", error);
+                        });
+                    unsubscribes.push(unsub);
                 });
-            return unsubscribe; // Return unsubscribe handle
+                
+                return () => {
+                    unsubscribes.forEach(unsub => unsub());
+                };
+            }
         } else {
             // Local fallback trigger
             callback(this.getLocalBookings());

@@ -683,6 +683,13 @@ function processBookingSubmit() {
     // Save to Database Service
     window.AuraDB.saveBooking(bookingObject, (success) => {
         if (success) {
+            // Save booking ID to local list for secure querying
+            const myIds = JSON.parse(localStorage.getItem('aura_my_booking_ids')) || [];
+            if (!myIds.includes(bookingObject.id)) {
+                myIds.push(bookingObject.id);
+                localStorage.setItem('aura_my_booking_ids', JSON.stringify(myIds));
+            }
+
             // Render Success Receipt layout
             renderReceipt(bookingObject);
 
@@ -826,6 +833,11 @@ function cancelAppointment(bookingId) {
     if (confirm("Are you sure you want to cancel this booking?")) {
         window.AuraDB.deleteBooking(bookingId, (success) => {
             if (success) {
+                // Clear from local list
+                let myIds = JSON.parse(localStorage.getItem('aura_my_booking_ids')) || [];
+                myIds = myIds.filter(id => id !== bookingId);
+                localStorage.setItem('aura_my_booking_ids', JSON.stringify(myIds));
+
                 showToastNotification("Booking Cancelled Successfully.");
             }
         });
